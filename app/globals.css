@@ -1,0 +1,94 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #0d1117;
+  color: #e6edf3;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ---- HUD layout (desktop defaults, mobile overrides below) ---- */
+
+.hud-panel {
+  background: #161b26;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+}
+
+.resource-panel {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 14px;
+}
+
+.country-panel {
+  position: absolute;
+  left: 16px;
+  top: 72px;
+  width: 260px;
+  padding: 16px;
+}
+
+.army-panel {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: 240px;
+  padding: 14px;
+}
+
+.time-control-wrap {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+@media (max-width: 640px) {
+  .resource-panel {
+    left: 8px;
+    top: 8px;
+    right: 8px;
+    gap: 8px;
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .time-control-wrap {
+    top: auto;
+    right: auto;
+    bottom: 8px;
+    left: 8px;
+  }
+  /* Only one of these two is visible at a time; both sit above TimeControl */
+  .country-panel,
+  .army-panel {
+    top: auto;
+    bottom: 64px;
+    left: 8px;
+    width: min(280px, calc(100vw - 80px));
+  }
+}
+
+/* Bigger tap targets on touch devices */
+@media (pointer: coarse) {
+  button {
+    min-height: 36px;
+  }
+}
